@@ -1,0 +1,102 @@
+version: 2
+models:
+  - name: stg_patients
+    description: Cleaned synthetic patients, one row per patient. No direct identifiers.
+    columns:
+      - name: patient_id
+        tests: [unique, not_null]
+      - name: gender
+        tests:
+          - accepted_values:
+              arguments: {values: [F, M]}
+      - name: race
+        tests:
+          - accepted_values:
+              arguments: {values: [white, black, asian, hawaiian, native, other]}
+      - name: ethnicity
+        tests:
+          - accepted_values:
+              arguments: {values: [hispanic, nonhispanic]}
+  - name: stg_providers
+    description: Cleaned synthetic providers, one row per provider.
+    columns:
+      - name: provider_id
+        tests: [unique, not_null]
+      - name: organization_id
+        tests:
+          - relationships:
+              arguments: {to: ref('stg_organizations'), field: organization_id}
+  - name: stg_organizations
+    description: Cleaned synthetic organizations, one row per organization.
+    columns:
+      - name: organization_id
+        tests: [unique, not_null]
+  - name: stg_payers
+    description: Cleaned synthetic payers, one row per payer.
+    columns:
+      - name: payer_id
+        tests: [unique, not_null]
+      - name: ownership
+        tests:
+          - accepted_values:
+              arguments: {values: [Private, Government, No_Insurance]}
+  - name: stg_encounters
+    description: Cleaned synthetic encounters, one row per encounter.
+    columns:
+      - name: encounter_id
+        tests: [unique, not_null]
+      - name: patient_id
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('stg_patients'), field: patient_id}
+      - name: provider_id
+        tests:
+          - relationships:
+              arguments: {to: ref('stg_providers'), field: provider_id}
+      - name: organization_id
+        tests:
+          - relationships:
+              arguments: {to: ref('stg_organizations'), field: organization_id}
+      - name: payer_id
+        tests:
+          - relationships:
+              arguments: {to: ref('stg_payers'), field: payer_id}
+      - name: encounter_class
+        tests:
+          - accepted_values:
+              arguments:
+                values: [ambulatory, outpatient, wellness, urgentcare, emergency,
+                         inpatient, home, snf, hospice, virtual]
+      - name: total_claim_cost
+        tests: [not_null]
+  - name: stg_conditions
+    description: Cleaned synthetic conditions recorded at sampled encounters.
+    columns:
+      - name: condition_id
+        tests: [unique, not_null]
+      - name: encounter_id
+        tests:
+          - relationships:
+              arguments: {to: ref('stg_encounters'), field: encounter_id}
+      - name: patient_id
+        tests:
+          - relationships:
+              arguments: {to: ref('stg_patients'), field: patient_id}
+  - name: stg_claims
+    description: Cleaned synthetic claims, one row per claim.
+    columns:
+      - name: claim_id
+        tests: [unique, not_null]
+      - name: patient_id
+        tests:
+          - relationships:
+              arguments: {to: ref('stg_patients'), field: patient_id}
+      - name: provider_id
+        tests:
+          - relationships:
+              arguments: {to: ref('stg_providers'), field: provider_id}
+      - name: status
+        tests:
+          - accepted_values:
+              arguments: {values: [CLOSED, BILLED]}
