@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: int_encounters_enriched
+    description: Encounters enriched with payer/organization/provider attributes and cost logic.
+    columns:
+      - name: encounter_id
+        tests: [unique, not_null]
+      - name: patient_responsibility
+        tests: [not_null]
+  - name: int_patient_summary
+    description: Encounter counts, dates, and cost totals per patient.
+    columns:
+      - name: patient_id
+        tests: [unique, not_null]
