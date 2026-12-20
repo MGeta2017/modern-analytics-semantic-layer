@@ -1,0 +1,69 @@
+// Healthcare Analytics - DAX measures (also defined in the TMDL semantic model).
+// Paste into a measure table in Power BI Desktop, or keep as the reviewed source of truth.
+
+// Folder: Encounter volume | Format: "#,##0"
+Total Encounters =
+    COUNTROWS(fct_encounters)
+ 
+// Folder: Encounter volume | Format: "#,##0"
+Total Patients =
+    DISTINCTCOUNT(fct_encounters[patient_id])
+ 
+// Folder: Cost and coverage | Format: "$#,##0"
+Total Encounter Cost =
+    SUM(fct_encounters[total_claim_cost])
+ 
+// Folder: Cost and coverage | Format: "$#,##0"
+Total Payer Coverage =
+    SUM(fct_encounters[payer_coverage])
+ 
+// Folder: Cost and coverage | Format: "$#,##0"
+Patient Responsibility =
+    SUM(fct_encounters[patient_responsibility])
+ 
+// Folder: Cost and coverage | Format: "0.0%"
+Payer Coverage Rate =
+    DIVIDE([Total Payer Coverage], [Total Encounter Cost])
+ 
+// Folder: Cost and coverage | Format: "$#,##0.00"
+Average Cost per Encounter =
+    DIVIDE([Total Encounter Cost], [Total Encounters])
+ 
+// Folder: Utilization | Format: "0.00"
+Encounters per Patient =
+    DIVIDE([Total Encounters], [Total Patients])
+ 
+// Folder: Claims | Format: "#,##0"
+Total Claims =
+    COUNTROWS(fct_claims)
+ 
+// Folder: Claims | Format: "$#,##0"
+Outstanding Amount =
+    SUM(fct_claims[outstanding_amount])
+ 
+// Folder: Claims | Format: "#,##0"
+Outstanding Claims =
+    CALCULATE([Total Claims], fct_claims[outstanding_amount] > 0)
+ 
+// Folder: Time intelligence | Format: "#,##0"
+Encounters YTD =
+    TOTALYTD([Total Encounters], dim_date[Date])
+ 
+// Folder: Time intelligence | Format: "$#,##0"
+Encounter Cost YTD =
+    TOTALYTD([Total Encounter Cost], dim_date[Date])
+ 
+// Folder: Time intelligence | Format: "#,##0"
+Encounters PY =
+    CALCULATE([Total Encounters], SAMEPERIODLASTYEAR(dim_date[Date]))
+ 
+// Folder: Time intelligence | Format: "0.0%"
+Encounters YoY % =
+    DIVIDE([Total Encounters] - [Encounters PY], [Encounters PY])
+ 
+// Folder: Time intelligence | Format: "0.0%"
+Encounter Cost MoM % =
+    VAR CurrentMonth = CALCULATE([Total Encounter Cost], DATESMTD(dim_date[Date]))
+    VAR PriorMonth = CALCULATE([Total Encounter Cost], DATEADD(DATESMTD(dim_date[Date]), -1, MONTH))
+    RETURN DIVIDE(CurrentMonth - PriorMonth, PriorMonth)
+ 
