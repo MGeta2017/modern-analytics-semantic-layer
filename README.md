@@ -1,6 +1,6 @@
 # Modern Analytics Engineering & Semantic Layer — Healthcare
 
-A small, runnable dbt project that turns synthetic healthcare data
+An enterprise-level, runnable dbt project that turns synthetic healthcare data
 (patients, encounters, conditions, claims, providers, organizations,
 payers) into tested, dashboard-ready marts with a defined semantic layer.
 It runs locally on DuckDB, and the SQL is written to port to Snowflake
@@ -128,3 +128,5 @@ tests/                singular reconciliation tests
 analyses/             example ad-hoc analysis
 docs/                 architecture, semantic layer, Snowflake notes, data source
 ```
+
+**Languages and tools:** SQL, Python, dbt, DuckDB, Snowflake-compatible, YAML, GitHub Actions. The architecture and patterns are enterprise-level, while the committed data is a disclosed synthetic sample (113 patients, 
