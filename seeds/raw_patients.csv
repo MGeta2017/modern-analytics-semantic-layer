@@ -1,0 +1,114 @@
+patient_id,birth_year,death_year,is_deceased,marital_status,race,ethnicity,gender,city,state,county,healthcare_expenses,healthcare_coverage,income,updated_at
+01ae1af3-937a-83eb-2998-8cb6efc21b79,1925,2020,true,D,white,nonhispanic,F,Boston,Massachusetts,Suffolk County,1492872.21,1342694.38,45488,2020-10-23T20:29:29
+02bfaacd-a829-fab9-1e7d-7d0fc44b1b69,2015,,false,,white,hispanic,F,New Bedford,Massachusetts,Bristol County,2296.12,26771.23,1583,2026-02-13T01:41:25
+03f66b92-3aca-380b-e31c-492cbb90c056,1979,,false,M,white,nonhispanic,F,Chicopee,Massachusetts,Hampden County,310796.29,449143.59,91404,2026-03-04T18:00:10
+04be8cdc-5f2f-288b-b19d-5c4b46200ac8,1961,,false,S,white,nonhispanic,M,Springfield,Massachusetts,Hampden County,176468.59,759602.67,62500,2026-04-25T07:08:20
+072cf2a0-0186-ca37-39fd-f82ff5daf4ee,1956,,false,M,white,nonhispanic,M,Fairhaven,Massachusetts,Bristol County,379450.60,134148.44,37497,2026-06-25T13:43:27
+07356e42-305a-8e08-10af-17d8fbd15db6,1981,,false,M,white,nonhispanic,F,Springfield,Massachusetts,Hampden County,210335.20,842101.44,33918,2025-12-10T06:38:52
+08cc9caf-641e-ccbc-6426-51afe8152abe,1922,1979,true,M,white,nonhispanic,F,Plymouth,Massachusetts,Plymouth County,21081.42,1040700.08,5372,2016-01-01T00:00:00
+0b31b1ac-c1c0-7727-566f-9a4c9422afa6,1985,,false,M,white,nonhispanic,F,Brockton,Massachusetts,Plymouth County,146416.90,380460.03,87046,2026-03-05T15:30:17
+0cae75fd-6c6a-48fe-76a1-2556bab17ba9,1960,,false,M,white,nonhispanic,F,Gloucester,Massachusetts,Essex County,217696.72,1540094.23,483572,2026-02-10T19:03:58
+11fb6b9d-609d-25c1-1859-a5af1c48da45,1945,,false,D,white,nonhispanic,F,West Bridgewater,Massachusetts,Plymouth County,297619.38,846275.84,567235,2026-06-13T21:19:56
+122f6293-5111-41e2-3594-0b8b16e720dc,1981,,false,M,white,nonhispanic,M,Duxbury,Massachusetts,Plymouth County,126081.26,1132.93,84007,2025-09-07T11:56:23
+12d3b80b-03b0-ad49-1469-f4950e13357a,1975,,false,S,white,nonhispanic,M,Scituate,Massachusetts,Plymouth County,105250.80,5770.79,95112,2025-10-22T01:57:24
+13364c3e-6059-6ce6-729b-514864eb419b,1947,,false,M,white,nonhispanic,F,Great Barrington,Massachusetts,Berkshire County,160560.01,552250.69,23554,2025-07-30T05:29:52
+14bebf4d-799e-6024-ea6c-254d1dadfbe1,1969,,false,M,white,nonhispanic,M,Ocean Grove,Massachusetts,Bristol County,209633.96,96305.15,28101,2026-04-03T01:54:58
+1956ae9a-0a8c-a23b-6908-4592ac5f2aa5,1987,,false,S,white,nonhispanic,M,Fitchburg,Massachusetts,Worcester County,74524.61,23675.95,118354,2026-01-31T22:05:30
+1ce73d11-4159-f37c-a2b6-259553199061,1980,,false,M,white,nonhispanic,M,Hanover,Massachusetts,Plymouth County,149330.31,51868.60,40045,2026-05-29T18:50:29
+1f0dab59-2cb5-5b52-9687-536444ee049b,1973,,false,S,white,hispanic,F,Danvers,Massachusetts,Essex County,42810.01,1317375.19,188501,2026-06-18T06:21:07
+245f81d6-ebcb-1760-2db3-1bfccfd0bd3a,2020,,false,,hawaiian,nonhispanic,F,Reading,Massachusetts,Middlesex County,11184.88,9787.75,910661,2026-01-17T11:29:21
+24c86b6e-7e7e-a24d-f0b8-dd329946043b,1969,2016,true,D,white,nonhispanic,M,Peabody,Massachusetts,Essex County,345457.18,632516.32,55451,2016-12-31T10:09:49
+269c9001-961e-5c04-c250-442ec7c276c5,1966,,false,S,white,nonhispanic,F,Fitchburg,Massachusetts,Worcester County,168662.29,389896.25,23993,2026-02-06T11:47:42
+3296a18e-14e7-d310-217e-92e0c80d5cd5,1987,,false,M,white,nonhispanic,F,Bridgewater,Massachusetts,Plymouth County,327223.30,279332.42,68469,2024-06-28T20:03:14
+3296ee11-753f-a649-2a9a-9b91988df94f,2007,,false,,white,nonhispanic,F,Quincy,Massachusetts,Norfolk County,63980.06,16787.33,110007,2025-12-15T17:07:06
+338d3323-30fa-f8ad-3e69-1811a945cf1a,1973,,false,M,white,nonhispanic,F,Northfield,Massachusetts,Franklin County,345032.90,565200.68,594250,2026-06-20T06:05:26
+378840c3-6659-93be-e03b-56fb31f84281,1932,,false,D,white,nonhispanic,F,Eastham,Massachusetts,Barnstable County,649700.73,251413.23,52413,2026-05-25T03:45:18
+37d7cc21-21ef-22bc-9f01-38a3eb542f3d,1952,,false,S,white,nonhispanic,M,Easton,Massachusetts,Bristol County,41475.08,391773.08,915172,2026-04-19T13:45:14
+38f65650-9735-8541-322d-387417329eb2,2023,,false,,white,nonhispanic,F,Boston,Massachusetts,Suffolk County,7097.88,0.00,56990,2026-01-30T16:36:32
+396f5810-7c15-9dc4-13f0-07e55afa7514,1997,,false,M,black,nonhispanic,F,Boston,Massachusetts,Suffolk County,20763.54,411658.15,14767,2026-06-28T17:39:50
+3c3acd7e-9e6e-1a80-eeee-f56757387c4d,1972,,false,M,white,nonhispanic,M,Duxbury,Massachusetts,Plymouth County,122641.09,41031.49,351522,2026-01-05T08:21:30
+3fcfa961-fe00-9e9d-96be-e57fac28ede8,2002,,false,,black,nonhispanic,M,Springfield,Massachusetts,Hampden County,3895.86,54150.61,646,2026-01-03T03:56:40
+41ce9d5a-35bc-c03a-7da2-c3bdc14c1e68,1958,,false,D,black,nonhispanic,F,Middleborough,Massachusetts,Plymouth County,418358.14,983012.76,126027,2026-06-29T21:48:21
+44520257-b39c-4f52-caaa-8c891e90d3be,1999,,false,,asian,hispanic,F,Boston,Massachusetts,Suffolk County,9535.73,789781.82,23203,2025-10-31T02:44:57
+4fd66df8-345c-cb0e-39cd-b8b364e43023,1983,,false,M,white,nonhispanic,F,Fall River,Massachusetts,Bristol County,14564.80,940174.53,21335,2026-03-26T12:55:47
+50c84989-4624-982f-3e0b-ae9ace8dbd48,1986,,false,M,white,nonhispanic,M,New Bedford,Massachusetts,Bristol County,144207.40,354727.90,94647,2026-06-23T02:09:09
+51e810e1-a292-a5b9-857d-9fb399572b8a,2025,,false,,white,nonhispanic,M,West Yarmouth,Massachusetts,Barnstable County,4371.43,0.00,119027,2026-05-04T03:45:26
+52eeed7f-8294-4dfc-13de-c4ed09a68819,1968,,false,D,white,nonhispanic,M,Springfield,Massachusetts,Hampden County,591251.79,136297.34,46902,2026-06-28T10:38:04
+57e74565-e24b-36f8-35cf-e214efa5b812,1961,,false,D,white,nonhispanic,F,Braintree,Massachusetts,Norfolk County,251619.33,850406.40,602856,2026-05-27T06:29:24
+5954bd0e-3f91-a78c-9dbf-b5348337199b,1969,,false,M,white,nonhispanic,F,Boston,Massachusetts,Suffolk County,1013145.75,350310.66,55480,2025-09-04T07:27:43
+59cae7bf-c627-3fa2-f0bb-d0df58f4d727,1990,,false,M,white,nonhispanic,F,Fall River,Massachusetts,Bristol County,154852.73,228256.43,30757,2026-06-20T20:21:23
+5f01f823-c8e8-9e40-c911-54b7b1ad843a,1969,,false,M,white,nonhispanic,F,Milton,Massachusetts,Norfolk County,189706.47,685859.80,179290,2026-04-10T02:26:12
+6088e633-f469-5de1-ebbb-43076b51fc7d,1984,,false,M,asian,hispanic,F,Braintree,Massachusetts,Norfolk County,119467.96,576545.25,184834,2026-03-11T19:19:52
+62008b79-7fe9-7bf0-642b-578e9edfbe5d,1980,,false,D,white,nonhispanic,M,Fall River,Massachusetts,Bristol County,7081.41,84877.69,13255,2026-03-17T12:04:26
+6306e484-3fb7-8d08-a3e7-70f4b2cf89bc,1932,2010,true,D,white,nonhispanic,F,Eastham,Massachusetts,Barnstable County,806042.59,1032199.48,52413,2016-01-01T00:00:00
+6759c175-183f-ac82-c4ea-89d73431f17e,1922,1993,true,M,white,nonhispanic,F,Plymouth,Massachusetts,Plymouth County,16907.81,1100639.81,5372,2016-01-01T00:00:00
+69e0dfc5-69cc-246f-e264-f84fe2501539,1974,,false,S,asian,nonhispanic,M,West Springfield,Massachusetts,Hampden County,123875.54,199510.08,29432,2025-07-10T12:10:13
+6b18be05-8f92-4199-e09a-7d462a3828f7,1978,,false,W,white,nonhispanic,F,West Springfield,Massachusetts,Hampden County,222420.12,1550561.65,23701,2026-06-13T00:37:11
+6b82c03f-4c62-a4d2-023c-9815b8358f20,2018,,false,,white,nonhispanic,M,Swansea,Massachusetts,Bristol County,9084.04,14764.49,113192,2025-12-07T09:13:07
+70fc8e44-73ff-ea4c-743b-465e0fef039a,1964,,false,M,white,nonhispanic,M,Worcester,Massachusetts,Worcester County,11225.93,141905.06,17435,2025-09-30T00:17:35
+73fb14ab-bae0-137a-0756-bc56ccf1dc88,1968,,false,M,white,hispanic,M,Somerville,Massachusetts,Middlesex County,133223.69,20327.66,122067,2026-05-25T05:54:37
+754d7fce-7e70-9f29-e45a-7390a379d13d,2002,,false,,white,hispanic,M,Randolph,Massachusetts,Norfolk County,61691.82,1995.31,121679,2026-05-02T00:32:33
+755f0482-ef05-d0c5-3880-6867309648ae,1987,,false,M,white,nonhispanic,F,Waltham,Massachusetts,Middlesex County,223417.90,583022.79,171862,2025-06-14T21:41:32
+872b9c3e-0eae-6af0-45a3-efa477759337,2009,,false,,white,nonhispanic,F,Waltham,Massachusetts,Middlesex County,3239.12,52786.24,23864,2026-06-10T06:23:49
+89751f9c-3482-4987-3340-9df17b090330,2017,,false,,white,nonhispanic,F,Newburyport,Massachusetts,Essex County,3092.27,33477.26,17015,2026-06-23T13:09:05
+89eded81-4a51-f304-ee16-58c137114a71,1957,,false,D,white,nonhispanic,M,Fall River,Massachusetts,Bristol County,636330.88,978751.70,54016,2025-08-03T05:11:31
+8a9c2020-eb9a-dc21-3eca-40e9b84c3581,1943,,false,M,white,nonhispanic,F,Lee,Massachusetts,Berkshire County,283962.21,949886.18,587743,2025-11-18T16:17:50
+8d2c71f3-02ed-b2cd-5aa2-dbd6d41e3de6,1925,2007,true,D,white,nonhispanic,F,Boston,Massachusetts,Suffolk County,680311.25,417755.81,45488,2016-01-01T00:00:00
+91be1bd7-1e12-99a1-d3fd-6eea14e5d70f,1997,,false,S,white,nonhispanic,M,Norton,Massachusetts,Bristol County,93549.54,74369.21,31474,2026-04-26T09:59:16
+924e346f-706a-3cf6-111c-d13391ce3d38,1973,,false,M,white,nonhispanic,F,Foxborough,Massachusetts,Norfolk County,307394.06,11406.99,43070,2026-03-05T07:31:51
+9338baa0-811c-3dfb-4c38-e7910e8b7236,2024,,false,,white,nonhispanic,F,Chicopee,Massachusetts,Hampden County,200.00,4528.38,25755,2026-03-23T07:05:32
+93ee1e59-72a4-0103-39b9-c53658226ff0,2001,,false,,white,nonhispanic,M,Fall River,Massachusetts,Bristol County,4533.44,46789.94,15887,2023-12-11T02:48:19
+95970865-72bc-9785-180b-3a8157358c95,1969,,false,M,white,nonhispanic,M,Kingston,Massachusetts,Plymouth County,317445.90,135658.27,93879,2026-04-21T11:23:00
+99e9a6c1-1600-3e7c-1f1e-1deaba296a7d,1973,,false,M,white,nonhispanic,M,Weymouth,Massachusetts,Norfolk County,8071.10,109963.11,10490,2026-06-16T08:31:18
+9c798cad-d40e-9ce0-cdd1-ad45a91749a6,1997,,false,S,white,hispanic,M,Malden,Massachusetts,Middlesex County,59338.49,10807.06,59525,2026-01-01T00:17:17
+9f44ac3c-f936-3d01-e81b-3ff215d19cae,1969,,false,S,white,nonhispanic,M,Peabody,Massachusetts,Essex County,55351.75,70579.70,55451,2025-07-19T10:09:49
+a2c86028-2d9e-a4b7-8fc8-8c46d9de48c2,1961,,false,M,white,nonhispanic,M,Marion,Massachusetts,Plymouth County,197138.98,108572.09,66229,2026-06-11T00:45:53
+a41e603d-0d7c-c89f-3be7-74117adc6390,1974,,false,M,white,nonhispanic,F,Becket,Massachusetts,Berkshire County,597264.58,453680.30,70362,2026-02-02T13:45:47
+a7796e87-b978-ed56-31f8-c93095b90340,1999,,false,,asian,nonhispanic,M,Sudbury,Massachusetts,Middlesex County,54566.70,33506.70,77367,2026-01-23T02:43:29
+a77ca98e-a317-a844-6bb5-f44dc8ece776,1977,,false,M,white,nonhispanic,M,Hamilton,Massachusetts,Essex County,133541.32,11643.14,124820,2026-03-03T16:28:17
+a8ba7e43-bfe3-29f4-af2e-4eba523fd80d,1958,,false,M,white,nonhispanic,M,Fairhaven,Massachusetts,Bristol County,218397.10,70042.21,39417,2025-12-29T18:15:42
+a9b60932-d725-dea6-fd7d-7596e770bbf3,1925,2011,true,M,white,nonhispanic,F,Boston,Massachusetts,Suffolk County,750545.38,342538.94,45488,2016-01-01T00:00:00
+ad1bff3b-54d6-70ac-db3f-4cb7447ecbce,1969,,false,S,white,nonhispanic,F,North Brookfield,Massachusetts,Worcester County,323686.18,30905.12,62935,2025-11-20T09:09:28
+adc25003-72ca-d569-ed7b-8ff60fe98f85,1925,,false,M,white,nonhispanic,F,Boston,Massachusetts,Suffolk County,1098576.55,677256.07,45488,2026-03-20T20:29:29
+af3703ed-104a-f527-22f0-48313fea6f88,1951,,false,S,white,hispanic,F,Lawrence,Massachusetts,Essex County,47461.87,1558478.96,13780,2026-06-24T09:15:27
+b07fc407-3857-309a-d77c-dc1b62776087,1968,2009,true,S,white,nonhispanic,M,Springfield,Massachusetts,Hampden County,172526.26,0.00,46902,2016-01-01T00:00:00
+b1eef160-4a4b-0636-8b55-269e6a4a6036,2003,,false,,white,hispanic,F,Paxton,Massachusetts,Worcester County,94915.30,10770.80,143485,2026-05-26T05:57:52
+b2d243a3-3157-61c1-bc0f-f0c55a0f18a3,2017,,false,,white,nonhispanic,M,Barre,Massachusetts,Worcester County,21072.30,6769.12,157888,2026-02-14T17:09:33
+b45d91ac-99ab-090a-df65-e60585ff87b3,2023,,false,,asian,nonhispanic,F,Springfield,Massachusetts,Hampden County,500.00,8216.52,16726,2026-03-15T14:37:50
+b5465d70-3a6d-6476-d8e2-7efabe47de4a,1993,,false,M,white,nonhispanic,M,Holliston,Massachusetts,Middlesex County,123677.62,50291.03,102760,2026-04-23T20:15:19
+b7582b3d-8bb5-b441-b511-c4c874440c5f,1983,1984,true,,white,nonhispanic,F,Fall River,Massachusetts,Bristol County,522.21,18650.27,21335,2016-01-01T00:00:00
+b7672a45-fe62-d8e3-9721-809e3ede1700,1922,,false,S,white,nonhispanic,F,Plymouth,Massachusetts,Plymouth County,135824.63,2588731.22,5372,2026-06-27T03:16:07
+bab42935-7382-afb9-ae91-d40a0580de5b,1999,,false,,white,hispanic,M,Easthampton,Massachusetts,Hampshire County,104221.48,75886.52,76147,2026-01-18T01:15:59
+bc11e331-b4f8-1636-5de7-de340ba55716,2017,,false,,white,nonhispanic,F,Franklin,Massachusetts,Norfolk County,7093.74,15295.31,68115,2026-05-05T01:25:09
+bcb39dd5-526b-3235-f97d-5386edb27fa9,1932,2004,true,W,white,nonhispanic,F,Eastham,Massachusetts,Barnstable County,1160956.15,570465.51,52413,2016-01-01T00:00:00
+be2cd7b7-6d1b-b446-deb4-7b850d845064,1932,2010,true,S,white,nonhispanic,F,Eastham,Massachusetts,Barnstable County,637035.44,465202.67,52413,2016-01-01T00:00:00
+be5e30bc-bb23-5efe-9fcc-5a54556954c4,1932,2023,true,M,white,nonhispanic,F,Eastham,Massachusetts,Barnstable County,843383.09,756574.30,52413,2023-06-12T03:45:18
+bffaab89-16ef-b736-14c2-255ffe3e3887,1976,,false,M,white,nonhispanic,F,Belmont,Massachusetts,Middlesex County,326852.29,706028.12,155352,2026-04-15T09:57:05
+c0c44cc8-bd1c-d09e-50e0-51dc08f804aa,1939,,false,S,white,nonhispanic,M,Somerville,Massachusetts,Middlesex County,246049.79,137513.81,90767,2026-06-02T14:46:15
+c5c2aa67-b9d5-c55b-07b3-14f6349f3c3e,2019,,false,,white,nonhispanic,F,Wilmington,Massachusetts,Middlesex County,26068.26,8071.73,93230,2026-02-19T18:27:53
+c782a0b7-81b3-799f-4e75-895765d16a15,2025,,false,,black,nonhispanic,M,Chicopee,Massachusetts,Hampden County,200.00,4708.12,20980,2026-04-17T21:30:45
+cb6e2449-03c1-0006-07c4-af4d83e0fa4a,2001,,false,,white,nonhispanic,M,Framingham,Massachusetts,Middlesex County,4706.65,56434.58,4386,2026-06-24T16:09:54
+cba958fc-9355-f095-bf77-d56a20511339,1997,,false,M,white,nonhispanic,M,Franklin,Massachusetts,Norfolk County,49809.31,2049.70,55723,2025-06-06T15:05:49
+cf90297d-6047-8d20-e0d5-1331fcbba0b8,1994,,false,M,white,nonhispanic,M,Taunton,Massachusetts,Bristol County,70110.43,118915.51,74363,2025-04-25T16:48:46
+cfffd931-a052-128d-d0dd-7cbda6ad8465,1968,1970,true,,white,nonhispanic,M,Springfield,Massachusetts,Hampden County,82770.52,4491.01,46902,2016-01-01T00:00:00
+d07968ab-b9b0-8a8e-21ee-7b01eb89e4b4,1996,,false,M,white,nonhispanic,M,Brockton,Massachusetts,Plymouth County,143856.08,25695.08,149407,2026-04-23T12:54:20
+d1e97df9-d990-ab1a-01cc-43aa5fc8f1a6,2014,,false,,black,hispanic,F,Winthrop,Massachusetts,Suffolk County,16131.09,14327.93,62079,2025-10-19T03:51:29
+d6da2a41-46c7-20f2-9b9e-3262147e766d,1971,,false,M,white,nonhispanic,M,Fall River,Massachusetts,Bristol County,313035.68,138986.16,48010,2026-05-04T07:48:02
+d97bcae3-192c-2eb8-2c05-8f613a2eef8e,1965,,false,M,asian,nonhispanic,F,Boston,Massachusetts,Suffolk County,646797.56,254271.03,79940,2026-05-04T16:48:46
+daa30fa2-0060-d3a4-6879-f290faaeca64,1970,,false,M,white,nonhispanic,F,Pembroke,Massachusetts,Plymouth County,275368.61,186913.66,187022,2026-04-28T21:15:55
+e07a1bf1-f5b8-2894-c2db-02270a507bc0,1982,,false,M,white,nonhispanic,M,New Bedford,Massachusetts,Bristol County,98464.66,61931.37,30460,2026-05-28T04:52:24
+e3694fe7-1864-9c62-7fca-527181386876,1932,1974,true,M,white,nonhispanic,F,Eastham,Massachusetts,Barnstable County,664955.69,289110.35,52413,2016-01-01T00:00:00
+e3e0dfb2-7f65-65d3-14d9-b60f1ae391cf,1973,,false,S,white,nonhispanic,M,Boston,Massachusetts,Suffolk County,199317.52,9910.46,54597,2026-02-12T12:34:10
+e7529149-2aed-8eca-a50d-9962eec2cfb7,2014,,false,,white,hispanic,M,Swampscott,Massachusetts,Essex County,28574.98,0.00,266490,2025-07-20T06:26:57
+ea9d9c82-2088-e85a-c9bc-47b0db0baa9e,1997,,false,M,white,nonhispanic,M,Burlington,Massachusetts,Middlesex County,66117.58,0.00,76360,2025-05-14T03:11:04
+eb688301-18a0-59a1-33b1-b764c0e66f09,1969,2020,true,S,white,nonhispanic,M,Kingston,Massachusetts,Plymouth County,151413.48,1378431.33,93879,2020-07-28T11:23:00
+ebf2935f-78c8-1f77-69bc-d89374938f0b,2016,,false,,white,nonhispanic,F,South Hadley,Massachusetts,Hampshire County,33034.08,284.96,70890,2026-03-10T08:28:57
+ecb87cf3-081e-83f3-b5d9-0995b43c6b68,1981,,false,M,black,nonhispanic,M,Gardner,Massachusetts,Worcester County,147239.92,56538.43,53410,2026-05-29T00:23:04
+f2d6c82f-b4c7-a77f-75ea-4c91b3db2cf8,2008,,false,,black,nonhispanic,M,Boston,Massachusetts,Suffolk County,56264.45,3817.70,91344,2025-11-14T18:22:57
+f5d80bda-ceb3-cfea-9a6e-48b13af99b5f,2016,,false,,white,hispanic,M,Worcester,Massachusetts,Worcester County,19005.91,24093.46,80608,2026-04-01T12:30:11
+f9c550b1-b956-8f8b-aa44-db0f51b854eb,1985,,false,M,white,nonhispanic,M,Quincy,Massachusetts,Norfolk County,120557.01,10992.06,39732,2025-11-15T18:47:32
+fa2691e2-5f0c-eac4-5794-96997f692d06,1963,,false,S,white,nonhispanic,M,Marshfield,Massachusetts,Plymouth County,115429.92,102196.42,130580,2025-12-12T21:22:57
+fcf99efa-d698-1818-b988-57b1680c789e,1970,,false,D,white,nonhispanic,F,Paxton,Massachusetts,Worcester County,807860.33,552032.25,85852,2025-10-22T11:14:40
+fd577712-5885-f80a-2717-4e64b8eedb3d,2004,,false,,white,nonhispanic,F,Andover,Massachusetts,Essex County,38900.57,32993.77,99087,2026-05-04T22:25:41
+fe621c76-a591-b7be-5668-b77f00240d82,2001,,false,,white,nonhispanic,F,Boston,Massachusetts,Suffolk County,5891.27,298460.31,11272,2026-06-20T22:47:14
+ff53e3d5-c9d5-adfa-ae07-30f6ee981a4c,1978,,false,S,white,nonhispanic,F,Chelsea,Massachusetts,Suffolk County,11707.25,609670.50,14152,2025-01-03T04:34:25

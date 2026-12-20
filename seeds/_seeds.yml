@@ -1,0 +1,18 @@
+version: 2
+seeds:
+  - name: raw_patients
+    description: Synthetic Synthea patients, de-identified (no names, SSN, address, or exact birth/death dates).
+  - name: raw_providers
+    description: Synthetic Synthea providers referenced by the sampled encounters/claims.
+  - name: raw_organizations
+    description: Synthetic Synthea organizations referenced by the sampled encounters.
+  - name: raw_payers
+    description: Synthetic Synthea payers.
+  - name: raw_encounters
+    description: Synthetic Synthea encounters from 2016-01-01 onward, with claim cost and payer coverage.
+  - name: raw_conditions
+    description: Synthetic Synthea conditions recorded at the sampled encounters.
+  - name: raw_claims
+    description: Synthetic Synthea claims from 2016-01-01 onward (slim column set).
+  - name: raw_date_spine
+    description: Daily date spine covering the sampled encounter range.
