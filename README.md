@@ -30,7 +30,7 @@ Healthcare reporting breaks down when every dashboard defines encounter
 cost, payer coverage, and patient responsibility a little differently.
 This project shows the pattern I use to prevent that: clean the raw data
 once in staging, work out shared business logic once in the intermediate
-layer, publish a small set of marts, and define the headline metrics in
+layer, publish a focused set of marts, and define the headline metrics in
 one semantic layer so tools like Power BI all read the same numbers.
 
 ## Architecture
