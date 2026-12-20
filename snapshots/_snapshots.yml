@@ -1,0 +1,13 @@
+version: 2
+snapshots:
+  - name: snap_patients
+    relation: ref('stg_patients')
+    description: >
+      SCD Type 2 history for synthetic patients. A new row is written whenever
+      a tracked attribute changes, so reports can answer both "what is true
+      now" and "what was true at the time of an encounter".
+    config:
+      unique_key: patient_id
+      strategy: timestamp
+      updated_at: updated_at
+      invalidate_hard_deletes: true
