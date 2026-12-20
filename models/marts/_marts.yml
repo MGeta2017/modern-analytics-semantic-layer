@@ -1,0 +1,66 @@
+version: 2
+models:
+  - name: dim_patient
+    description: Current patient dimension (one row per synthetic patient).
+    columns:
+      - name: patient_id
+        tests: [unique, not_null]
+  - name: dim_patient_history
+    description: SCD Type 2 patient history.
+    columns:
+      - name: patient_id
+        tests: [not_null]
+  - name: dim_provider
+    description: Provider dimension.
+    columns:
+      - name: provider_id
+        tests: [unique, not_null]
+  - name: dim_organization
+    description: Organization dimension.
+    columns:
+      - name: organization_id
+        tests: [unique, not_null]
+  - name: dim_payer
+    description: Payer dimension.
+    columns:
+      - name: payer_id
+        tests: [unique, not_null]
+  - name: fct_encounters
+    description: Encounter fact. Grain is one row per encounter.
+    columns:
+      - name: encounter_id
+        tests: [unique, not_null]
+      - name: patient_id
+        tests:
+          - relationships:
+              arguments: {to: ref('dim_patient'), field: patient_id}
+      - name: provider_id
+        tests:
+          - relationships:
+              arguments: {to: ref('dim_provider'), field: provider_id}
+      - name: total_claim_cost
+        tests: [not_null]
+  - name: fct_claims
+    description: Claim fact. Grain is one row per claim.
+    columns:
+      - name: claim_id
+        tests: [unique, not_null]
+      - name: patient_id
+        tests:
+          - relationships:
+              arguments: {to: ref('dim_patient'), field: patient_id}
+  - name: mart_daily_encounters
+    description: Daily encounter volume and cost by encounter class.
+    columns:
+      - name: encounter_date
+        tests: [not_null]
+  - name: mart_patient_utilization
+    description: Sampled-window utilization and cost per patient.
+    columns:
+      - name: patient_id
+        tests: [unique, not_null]
+  - name: mart_condition_prevalence
+    description: Condition record counts and distinct patients per condition.
+    columns:
+      - name: condition_code
+        tests: [not_null]

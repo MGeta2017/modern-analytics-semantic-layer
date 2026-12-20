@@ -1,0 +1,74 @@
+version: 2
+semantic_models:
+  - name: encounters
+    description: Encounter cost and coverage metrics over the encounter fact.
+    model: ref('fct_encounters')
+    defaults:
+      agg_time_dimension: encounter_date
+    entities:
+      - name: encounter_id
+        type: primary
+      - name: patient
+        type: foreign
+        expr: patient_id
+      - name: provider
+        type: foreign
+        expr: provider_id
+    dimensions:
+      - name: encounter_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: encounter_class
+        type: categorical
+      - name: payer_name
+        type: categorical
+      - name: payer_ownership
+        type: categorical
+    measures:
+      - name: total_claim_cost
+        description: Total claim cost of encounters.
+        agg: sum
+      - name: payer_coverage
+        description: Amount covered by the payer.
+        agg: sum
+      - name: patient_responsibility
+        description: Total claim cost minus payer coverage.
+        agg: sum
+      - name: encounter_count
+        description: Number of encounters.
+        agg: count
+        expr: encounter_id
+metrics:
+  - name: total_encounter_cost
+    description: Total claim cost across encounters.
+    type: simple
+    label: Total Encounter Cost
+    type_params:
+      measure: total_claim_cost
+  - name: total_encounters
+    description: Count of encounters.
+    type: simple
+    label: Total Encounters
+    type_params:
+      measure: encounter_count
+  - name: average_cost_per_encounter
+    description: Total claim cost divided by encounter count.
+    type: ratio
+    label: Average Cost per Encounter
+    type_params:
+      numerator: total_encounter_cost
+      denominator: total_encounters
+  - name: total_payer_coverage
+    description: Total amount covered by payers.
+    type: simple
+    label: Total Payer Coverage
+    type_params:
+      measure: payer_coverage
+  - name: payer_coverage_rate
+    description: Payer coverage divided by total claim cost.
+    type: ratio
+    label: Payer Coverage Rate
+    type_params:
+      numerator: total_payer_coverage
+      denominator: total_encounter_cost
