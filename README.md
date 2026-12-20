@@ -107,6 +107,23 @@ DAG order. The individual commands (`dbt seed`, `dbt snapshot`,
   runnable anywhere with no account or warehouse cost. The models avoid
   DuckDB-only SQL; the profile is the main change for Snowflake.
 
+## Power BI reporting
+
+The `powerbi/` folder holds a Power BI Project (PBIP) over the marts:
+a TMDL semantic model (star schema, DAX measures matching the
+MetricFlow definitions), Power Query (M) queries, a report theme, and
+a four-page report spec (Executive, Utilization, Cost & Coverage,
+Conditions). Export the marts, open the project, refresh:
+
+```bash
+python3 scripts/export_for_powerbi.py   # writes powerbi/data/*.csv
+# open powerbi/HealthcareAnalytics.pbip in Power BI Desktop,
+# set the DataFolder parameter to powerbi/data, then Refresh
+```
+
+DuckDB ODBC and Snowflake connector paths are documented in
+[`powerbi/README.md`](powerbi/README.md).
+
 ## CI
 
 GitHub Actions (`.github/workflows/dbt-ci.yml`) installs dbt, then runs
@@ -123,10 +140,13 @@ models/intermediate/  int_encounters_enriched, int_patient_summary
 models/marts/         dimensions, facts, reporting marts, semantic layer
 snapshots/            snap_patients (SCD Type 2)
 seeds/                sampled, de-identified Synthea data
-scripts/              download_data.py (rebuild seeds from Kaggle)
+scripts/              download_data.py (rebuild seeds from Kaggle),
+                      export_for_powerbi.py (marts to CSV for Power BI)
+powerbi/              Power BI project (PBIP/TMDL), DAX, theme, page specs
 tests/                singular reconciliation tests
 analyses/             example ad-hoc analysis
 docs/                 architecture, semantic layer, Snowflake notes, data source
 ```
+## Interactive dashboard
 
-**Languages and tools:** SQL, Python, dbt, DuckDB, Snowflake-compatible, YAML, GitHub Actions. The architecture and patterns are enterprise-level, while the committed data is a disclosed synthetic sample (113 patients, 
+Open `docs/dashboard.html` locally, or publish the `docs/` folder with GitHub Pages. It is a Plotly dashboard with year, encounter class, and payer ownership filters over aggregated synthetic healthcare data.
