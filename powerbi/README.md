@@ -12,9 +12,6 @@ The published report has three pages — Executive Overview, Utilization & Payer
 
 No sign-in required. An embedded version is at `../docs/powerbi.html`.
 
-[![Healthcare Analytics Dashboard](preview/executive-overview.png)](https://app.powerbi.com/view?r=eyJrIjoiMjVlMDljZjItM2E5ZS00YjliLWI1MDUtNTg1NDZmMGMyNmI4IiwidCI6IjU2NTQ0MmFkLTQ4NDEtNDZjOS05NGI2LTkyNDNlYzhiMzQ2ZSIsImMiOjF9)
-
-## The model
 
 The model is a star schema. `fct_encounters` (one row per visit) and `fct_claims` (one row per claim) are separate facts because they are at different grains; combining them would double-count cost. Both join to `dim_patient`, `dim_provider`, `dim_payer`, and a calculated `dim_date` (2016–2026, marked for time intelligence). `fct_conditions` holds the 3,482 condition records, linked to encounters by encounter ID and to `dim_condition` by condition code (kept as text). `mart_daily_encounters` is a pre-aggregated daily rollup for trend tiles.
 
