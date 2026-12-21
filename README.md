@@ -1,8 +1,10 @@
-# Modern Healthcare Analytics Engineering & Semantic Layer
+# Healthcare Analytics Engineering & Semantic Layer
 
 I built this report to explore where healthcare spending goes and how much of it payers cover. I used synthetic Synthea data, modeled visits, claims, and conditions in dbt and DuckDB, and built three Power BI pages. You can start with the overall cost, compare visit types, and look up a single encounter to see what the payer covered and what the patient owed.
 
-Languages and tools: SQL, Python, dbt, DuckDB, Snowflake-compatible, Power BI, DAX, Power Query, TMDL, YAML, GitHub Actions.
+This project tells one clear story, from raw healthcare data through transformation, testing, dimensional modeling, and semantic modeling to interactive Power BI reporting.
+
+Technology stack: SQL | Python | dbt | DuckDB | MetricFlow | Power BI | DAX | GitHub Actions
 
 ## Interactive Power BI Dashboard
 
@@ -27,9 +29,6 @@ No sign-in required. Click the preview below to explore the report.
 
 [![Healthcare Analytics Dashboard](powerbi/preview/executive-overview.png)](https://app.powerbi.com/view?r=eyJrIjoiMjVlMDljZjItM2E5ZS00YjliLWI1MDUtNTg1NDZmMGMyNmI4IiwidCI6IjU2NTQ0MmFkLTQ4NDEtNDZjOS05NGI2LTkyNDNlYzhiMzQ2ZSIsImMiOjF9)
 
-![Utilization & Payer Analysis page in Power BI](powerbi/preview/utilization-payer-analysis.png)
-
-![Encounter Details page in Power BI](powerbi/preview/encounter-details.png)
 
 ## Business problem
 
@@ -83,7 +82,7 @@ Dimensional Models & Data Marts
            ↓
 MetricFlow Semantic Layer
            ↓
-Matching Power BI Semantic Model
+Power BI Semantic Model
            ↓
 Dashboards & Self-Service Analytics
 ```
@@ -96,7 +95,7 @@ More detail: [architecture](docs/architecture.md), [semantic layer](docs/semanti
 - Programming: SQL, Python
 - Data Warehouse: DuckDB, with documented Snowflake migration approach
 - Data Modeling: Star Schema, Dimensional Modeling, SCD Type 2
-- Business Intelligence: Power BI, DAX, Power Query, TMDL
+- Business Intelligence: Power BI, DAX
 - DevOps: Git, GitHub Actions, Continuous Integration
 - Data Quality: dbt Tests, Data Validation, Reconciliation
 
@@ -169,13 +168,6 @@ python3 scripts/export_for_powerbi.py
 
 The published report has three pages: Executive Overview, Utilization & Payer Analysis, and Encounter Details. Explore it live using the link at the top of this README — no sign-in required. An embedded version is at `docs/powerbi.html`.
 
-The Power BI project in this repo is at `powerbi/HealthcareAnalytics.pbip` — the semantic model in TMDL (9 tables, 12 relationships, 21 DAX measures). Details are in [powerbi/README.md](powerbi/README.md).
-
-To open the included project:
-
-1. In Power BI Desktop, turn on the preview features first: File > Options and settings > Options > Preview features > "Power BI Project (.pbip) save option", "Store semantic model using TMDL format", and "Store reports using enhanced metadata format (PBIR)". Restart Desktop after enabling them.
-2. Open `powerbi/HealthcareAnalytics.pbip`.
-3. Point the model at your exported CSVs: Home > Transform data > Manage Parameters > `DataFolder` > set it to the full path of the `powerbi/data` folder on your machine, then Home > Refresh.
 
 ### Repository layout
 
@@ -185,8 +177,8 @@ models/intermediate/   joined and enriched models
 models/marts/          dimension/fact tables and MetricFlow definitions
 seeds/                 synthetic source data
 tests/                 reconciliation and business-rule checks
-scripts/               data download, Power BI export, dashboard build
-powerbi/               Power BI project, DAX reference, previews
+scripts/               data download and Power BI export
+powerbi/               DAX measures and dashboard screenshot
 docs/                  architecture, data source, semantic layer notes
 ```
 
