@@ -24,3 +24,18 @@ Notes for a real deployment:
 - Real patient data would additionally need access controls, masking,
   and audit logging in Snowflake. This repo's data is synthetic
   (see `docs/data-source.md`), so none of that is configured here.
+
+## Concrete migration diff
+
+| DuckDB construct (this repo) | Snowflake equivalent | What changes |
+| --- | --- | --- |
+| `cast(x as varchar/double/date)` | same casts | nothing |
+| `date '1900-01-01'`, `interval 30 day` | `dateadd(day, -30, ...)` or same interval syntax | interval arithmetic spelling |
+| `nullif(cast(x as varchar), '')` | same | nothing |
+| seeds (`raw_*` CSV) | landed source tables via `source()` | staging refs only |
+| `delete+insert` incremental | `merge` incremental strategy | one config line in `fct_claims` |
+| schemas `raw/staging/marts` | same schema names per database | profile `database`/`warehouse`/`role` |
+| `qualify row_number() ...` (if added) | `qualify` supported natively | nothing |
+| `try_cast` (if added) | `try_cast` supported | nothing |
+
+No model logic changes: definitions live in dbt, not warehouse features.

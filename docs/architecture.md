@@ -20,8 +20,9 @@ organization, and provider attributes. `int_patient_summary` summarises
 utilization and cost per patient.
 
 **Snapshot (`snap_patients`)** keeps SCD Type 2 history for patients
-using dbt's timestamp strategy on `updated_at`. When a tracked attribute
-changes, the old row is closed with `dbt_valid_to` and a new current row
+using dbt's check strategy on the tracked patient attributes, so a
+change is captured even when no new visit updates a timestamp. When a
+tracked attribute changes, the old row is closed with `dbt_valid_to` and a new current row
 is opened.
 
 **Marts** are the tables dashboards read:
@@ -51,8 +52,30 @@ every change.
 ## Trying the SCD2 snapshot
 
 1. Run `dbt build`.
-2. Change one patient's `city` in `seeds/raw_patients.csv` and set its
-   `updated_at` to a later timestamp.
+2. Change one patient's `city` in `seeds/raw_patients.csv` (no new
+   visit or timestamp change needed).
 3. Run `dbt seed && dbt snapshot && dbt run` again.
 4. `dim_patient_history` now has two rows for that patient: the old city
    closed out, the new city current.
+
+## How encounter cost reaches the report
+
+This diagram follows the CSV refresh path. The PBIX also opens with
+the embedded sample, so it can be explored before any refresh.
+
+```mermaid
+flowchart TD
+    A[raw_encounters] --> B[stg_encounters]
+    B --> C[int_encounters_enriched]
+    C --> D[fct_encounters]
+    D --> E[mart_daily_encounters]
+    D --> F[Power BI CSV export]
+    E --> F
+    F --> G[Power BI report]
+```
+
+`int_encounters_enriched` subtracts payer coverage from encounter cost
+to calculate the patient's share. The daily reconciliation test
+(`tests/assert_daily_encounters_reconciles.sql`) compares the sum of
+the daily costs in `mart_daily_encounters` with the encounter total in
+`fct_encounters`, so the daily rollup cannot drift from the detail.
