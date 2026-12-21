@@ -85,18 +85,37 @@ models:
               arguments: {to: ref('stg_patients'), field: patient_id}
   - name: stg_claims
     description: Cleaned synthetic claims, one row per claim.
+    config:
+      contract:
+        enforced: true
     columns:
       - name: claim_id
+        data_type: varchar
         tests: [unique, not_null]
       - name: patient_id
+        data_type: varchar
         tests:
           - relationships:
               arguments: {to: ref('stg_patients'), field: patient_id}
       - name: provider_id
+        data_type: varchar
         tests:
           - relationships:
               arguments: {to: ref('stg_providers'), field: provider_id}
+      - name: primary_payer_id
+        data_type: varchar
+      - name: diagnosis_code
+        data_type: varchar
+      - name: service_at
+        data_type: timestamp
+      - name: service_date
+        data_type: date
       - name: status
+        data_type: varchar
         tests:
           - accepted_values:
               arguments: {values: [CLOSED, BILLED]}
+      - name: outstanding_amount
+        data_type: double
+      - name: claim_type
+        data_type: integer
