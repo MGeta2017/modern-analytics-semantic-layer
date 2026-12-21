@@ -1,70 +1,61 @@
 # Healthcare Analytics Engineering & Semantic Layer
 
-I built this report to explore where healthcare spending goes and how much of it payers cover. I used synthetic Synthea data, modeled visits, claims, and conditions in dbt and DuckDB, and built three Power BI pages. You can start with the overall cost, compare visit types, and look up a single encounter to see what the payer covered and what the patient owed.
+## Project Overview
 
-This project tells one clear story, from raw healthcare data through transformation, testing, dimensional modeling, and semantic modeling to interactive Power BI reporting.
+I built this end-to-end healthcare analytics project to understand how healthcare costs vary across encounter types, how much payers cover, and how much financial responsibility remains with patients.
 
-Technology stack: SQL | Python | dbt | DuckDB | MetricFlow | Power BI | DAX | GitHub Actions
+Using Python, SQL, dbt, and DuckDB, I developed a dimensional data warehouse with automated data quality checks, financial reconciliation, and historical patient tracking. I defined reusable business metrics with MetricFlow and built a three-page interactive Power BI report.
+
+The project analyzes 5,769 encounters, 13,167 claims, and $12.45 million in synthetic healthcare costs.
 
 ## Interactive Power BI Dashboard
 
-I built this dashboard to explore healthcare utilization, encounter costs,
-payer coverage, and patient financial responsibility using synthetic
-healthcare data.
-
-The report allows users to explore 5,769 encounters, 13,167 claims,
-and $12.45 million in healthcare costs across three interactive pages.
-
-### Report Pages
-
-- **Executive Overview** — Key healthcare utilization and financial metrics.
-- **Utilization & Payer Analysis** — Encounter trends, payer coverage, and cost distribution.
-- **Encounter Details** — Individual encounter records and financial breakdowns.
-
-### Explore the Live Dashboard
-
 [View Interactive Power BI Report](https://app.powerbi.com/view?r=eyJrIjoiMjVlMDljZjItM2E5ZS00YjliLWI1MDUtNTg1NDZmMGMyNmI4IiwidCI6IjU2NTQ0MmFkLTQ4NDEtNDZjOS05NGI2LTkyNDNlYzhiMzQ2ZSIsImMiOjF9)
 
-No sign-in required.
+No sign-in required. Click the preview below to explore the report.
 
+[![Healthcare Analytics Dashboard](powerbi/preview/executive-overview.png)](https://app.powerbi.com/view?r=eyJrIjoiMjVlMDljZjItM2E5ZS00YjliLWI1MDUtNTg1NDZmMGMyNmI4IiwidCI6IjU2NTQ0MmFkLTQ4NDEtNDZjOS05NGI2LTkyNDNlYzhiMzQ2ZSIsImMiOjF9)
 
+The report has three interactive pages:
 
-## Business problem
+- **Executive Overview:** Key healthcare utilization and financial metrics.
+- **Utilization & Payer Analysis:** Encounter trends, payer coverage, and cost distribution.
+- **Encounter Details:** Individual encounter records and financial breakdowns.
+
+<p>
+  <img src="powerbi/preview/utilization-payer-analysis.png" alt="Utilization and Payer Analysis" width="49%">
+  <img src="powerbi/preview/encounter-details.png" alt="Encounter Details" width="49%">
+</p>
+
+An embedded version is at `docs/powerbi.html`.
+
+## Key Business Insights
+
+Inpatient visits accounted for only 1% of encounters but represented 13.1% of total healthcare costs. Inpatient encounters had an average cost of $28,101 per encounter. This highlights the financial impact of higher-cost care settings.
+
+- **Total Patients:** 113 (102 with visits)
+- **Total Encounters:** 5,769
+- **Total Claims:** 13,167
+- **Total Encounter Cost:** $12,447,819.15
+- **Total Payer Coverage:** $9,229,561.51
+- **Payer Coverage Rate:** 74.1%
+- **Average Cost per Encounter:** $2,157.71
+- **Outstanding Claim Balance:** $1,014.62
+
+All financial results are based on synthetic healthcare data. The sample covers January 2016 through June 29, 2026, so 2026 is a partial year and is not comparable to full years.
+
+### How to read the filters
+
+- **Claims follow service date and primary payer.** A claim is counted in the year of its service date and under its primary payer, which is not always the same as the encounter's date and payer.
+- **Claims carry an encounter class in the dbt model where the match is unambiguous.** Claims arrive without an encounter ID, so `fct_claims` matches patient + provider + service date and assigns the class only when exactly one class matches; the rest are labelled `multiple_encounter_classes` instead of guessed. The claim grain never fans out. The published Power BI report does not use that column yet, so its encounter class filter narrows encounter numbers only.
+
+## Business Problem
 
 Healthcare organizations often receive data from multiple systems, resulting in inconsistent metric definitions, duplicate records, data quality issues, and inaccurate financial reporting. Differences in data granularity between patient encounters and claims can also lead to double counting and unreliable analytics.
 
 The challenge was to build a centralized, reliable analytics platform that standardizes healthcare data, automates data validation, maintains historical records, and provides consistent business metrics across reporting tools.
 
-Design and implement an end-to-end analytics engineering solution that transforms raw healthcare data into trusted, reusable, and dashboard-ready datasets using modern data modeling, automated testing, and semantic layer best practices.
-
-## Key business insights
-
-Inpatient encounters accounted for just 1% of total visits but represented 13.1% of total healthcare costs, with an average cost of $28,101 per encounter. This highlights the financial impact of higher-cost care settings.
-
-| Business Metric | Result |
-| --- | --- |
-| Total Patients | 113 |
-| Total Encounters | 5,769 |
-| Total Claims | 13,167 |
-| Total Encounter Cost | $12,447,819.15 |
-| Total Payer Coverage | $9,229,561.51 |
-| Payer Coverage Rate | 74.1% |
-| Average Cost per Encounter | $2,157.71 |
-| Outstanding Claim Balance | $1,014.62 |
-
-All financial results are based on synthetic healthcare data.
-
-The sample has 113 patients, 102 of them with visits, 5,769 encounters, and 13,167 claims between January 2016 and June 29, 2026. Payers covered $9,229,561.51 of the total encounter cost, leaving $3,218,257.64 as patient responsibility.
-
-These are results from a synthetic sample, so I read them as a demonstration of the modeling and reporting, not as findings about real healthcare spending. 2026 is also a partial year in this data — it runs through June 29, 2026 — so 2026 totals are not comparable to full years.
-
-### How to read the filters
-
-- **Claims follow service date and primary payer.** A claim is counted in the year of its service date and under its primary payer, which is not always the same as the encounter's date and payer.
-- **Filtering by encounter class does not change the claims count.** Encounters and claims are separate fact tables, and claims have no encounter class, so the class filter narrows the encounter numbers but leaves the claim count as it is.
-- **2026 is partial through June 29, 2026.** Treat it as a partial year in any trend or year-over-year comparison.
-
-## Architecture
+## Solution Architecture
 
 ```text
 Synthetic Healthcare Data
@@ -88,7 +79,7 @@ Dashboards & Self-Service Analytics
 
 More detail: [architecture](docs/architecture.md), [semantic layer](docs/semantic-layer.md), [Power BI layer](powerbi/README.md).
 
-## Technology stack
+## Technology Stack
 
 - Analytics Engineering: dbt Core, MetricFlow
 - Programming: SQL, Python
@@ -98,60 +89,46 @@ More detail: [architecture](docs/architecture.md), [semantic layer](docs/semanti
 - DevOps: Git, GitHub Actions, Continuous Integration
 - Data Quality: dbt Tests, Data Validation, Reconciliation
 
-The project runs on DuckDB so anyone can clone it and build it without an account. The model SQL uses portable constructs, so Snowflake is a migration option — see [docs/snowflake-notes.md](docs/snowflake-notes.md) — but it has not been tested against a Snowflake account.
+The project runs on DuckDB so anyone can clone it and build it without an account. The model SQL uses portable constructs, so Snowflake is a migration option (see [docs/snowflake-notes.md](docs/snowflake-notes.md)), but it has not been tested against a Snowflake account.
 
-## Data modeling and semantic layer
+## Dimensional Modeling and Semantic Layer
 
-The main modeling decision was to keep **encounters and claims as separate fact tables**. They are at different grains — one row per visit versus one row per claim, and a visit can have several claims — so putting them in one table would double-count costs. Each fact joins to shared dimensions (patient, provider, payer, and a calculated date table), which is what makes the filters behave consistently. Conditions are their own fact table as well, linked to encounters by encounter ID, with condition codes kept as text because the codes are larger than a 32-bit integer. A daily rollup mart is included for fast trend tiles.
+Encounters, claims, and conditions are separate fact tables joined to shared patient, provider, payer, and date dimensions, with a daily rollup mart for trend reporting. MetricFlow (`models/marts/_semantic.yml`) defines 16 governed metrics, and the Power BI DAX measures use the same definitions for the headline metrics; see [powerbi/dax/measures.dax](powerbi/dax/measures.dax).
 
-Patient history is maintained with SCD Type 2 snapshots in dbt.
+![Power BI model diagram](powerbi/preview/model-diagram.png)
 
-The same headline metrics are defined in two places, on purpose:
+### Engineering Decisions
 
-- **MetricFlow** (`models/marts/_semantic.yml`) defines five metrics in dbt: total encounter cost, total encounters, average cost per encounter, total payer coverage, and payer coverage rate.
-- **Power BI DAX** repeats those five as measures — same names, same formulas — and adds the calculations only the report needs. The Power BI project included in this repo has 21 DAX measures in total, listed in [powerbi/dax/measures.dax](powerbi/dax/measures.dax).
+- **Separate fact tables:** Prevent double counting across different data grains.
+- **Incremental processing:** Reduce unnecessary reprocessing and accommodate late-arriving records.
+- **SCD Type 2:** Preserve historical patient attributes.
+- **MetricFlow:** Standardize reusable business metric definitions.
+- **Data contracts:** Detect unexpected changes to the model's output columns or data types.
+- **Financial reconciliation:** Maintain consistency between source facts and reporting marts.
+- **DuckDB:** Enable reproducible local development without cloud infrastructure costs.
 
-| Challenge | Solution |
-| --- | --- |
-| Duplicate financial calculations | Separate fact tables with clearly defined grain |
-| Inconsistent KPI definitions | Centralized MetricFlow semantic layer |
-| Historical patient attribute changes | SCD Type 2 snapshots |
-| Data quality inconsistencies | Automated dbt validation tests |
-| Financial reporting discrepancies | Fact-to-mart reconciliation |
-| Repeated transformation logic | Modular and reusable dbt models |
-| Deployment reliability | Automated GitHub Actions CI workflows |
+## Data Quality and Financial Reconciliation
 
-## Data quality and testing
-
-dbt tests check uniqueness, referential integrity, accepted values, and reconciliation between the facts and the marts, so a number on the dashboard can be traced back to the model that produced it.
-
-- Processed and modeled 18,936 encounter and claim records.
-- Developed reusable analytical datasets supporting healthcare and financial reporting.
-- Established centralized business metrics across analytics and reporting layers.
-- Implemented automated financial reconciliation to the cent.
-- Enabled historical patient attribute tracking through SCD Type 2.
-- Automated data quality testing and model validation.
+dbt tests check uniqueness, referential integrity, accepted values, and reconciliation between the facts and the marts. An enforced data contract on `stg_claims` fails the build on unexpected changes to the model's output columns or data types. Financial totals are asserted to the cent in `dbt build`, so a mismatch fails CI. See [tests/README.md](tests/README.md) for the test inventory.
 
 Checks the exported data should reproduce:
 
-| Check | Expected result |
-| --- | --- |
-| Patients and visits | 113 patients, 102 with visits, 5,769 encounters |
-| Claims | 13,167 |
-| Encounter cost | $12,447,819.15 |
-| Payer coverage | $9,229,561.51, or 74.15% |
-| Patient responsibility | $3,218,257.64 |
-| Conditions | 3,482 records linked to 2,104 encounters |
-| Inpatient | 58 visits, $1,629,844.73 in cost |
-| 2020 and Ambulatory | 271 visits and $530,089.35 in cost |
+- **Patients and visits:** 113 patients, 102 with visits, 5,769 encounters
+- **Claims:** 13,167
+- **Encounter cost:** $12,447,819.15
+- **Payer coverage:** $9,229,561.51, or 74.1%
+- **Patient responsibility:** $3,218,257.64
+- **Conditions:** 3,482 records linked to 2,104 encounters
+- **Inpatient:** 58 visits, $1,629,844.73 in cost
+- **2020 ambulatory encounters:** 271 visits in calendar year 2020 with encounter class Ambulatory, totaling $530,089.35 in cost
 
-## CI/CD
+## Continuous Integration
 
 [![dbt CI](https://github.com/MGeta2017/modern-analytics-semantic-layer/actions/workflows/dbt-ci.yml/badge.svg?branch=main)](https://github.com/MGeta2017/modern-analytics-semantic-layer/actions/workflows/dbt-ci.yml)
 
-Git-based version control and automated continuous integration using GitHub Actions. Automated dbt model execution, snapshot processing, testing, and documentation generation, with automated validation for code changes and pull requests.
+GitHub Actions runs the dbt build (models, snapshot, and tests, including the financial reconciliation checks) on code changes and pull requests.
 
-## Setup instructions
+## Local Setup and Reproduction
 
 You need Python and dbt with the DuckDB adapter. From the repo root:
 
@@ -161,50 +138,32 @@ dbt build
 python3 scripts/export_for_powerbi.py
 ```
 
+Or use the Makefile: `make build`, `make test`, `make export`.
+
 `dbt build` builds the staging, intermediate, and mart models in DuckDB and runs the tests. The export script then writes the eight CSVs the Power BI model loads into `powerbi/data/`: `dim_patient`, `dim_provider`, `dim_payer`, `dim_condition`, `fct_encounters`, `fct_claims`, `fct_conditions`, and `mart_daily_encounters`. The date table is calculated in DAX, so it needs no file.
 
-### Power BI
-
-The published report has three pages: Executive Overview, Utilization & Payer Analysis, and Encounter Details. Explore it live using the link at the top of this README — no sign-in required. An embedded version is at `docs/powerbi.html`.
-
-
-### Repository layout
+## Repository Structure
 
 ```text
 models/staging/        one cleaned model per source table
 models/intermediate/   joined and enriched models
 models/marts/          dimension/fact tables and MetricFlow definitions
 seeds/                 synthetic source data
+snapshots/             SCD Type 2 patient history
 tests/                 reconciliation and business-rule checks
 scripts/               data download and Power BI export
-powerbi/               DAX measures
+powerbi/               DAX measures and dashboard screenshot
 docs/                  architecture, data source, semantic layer notes
 ```
 
-## Data source and licensing
+## Data Source and Licensing
 
-The project uses synthetic healthcare data generated through Synthea and sourced from Kaggle.
+The project uses synthetic healthcare data generated through Synthea and sourced from Kaggle, covering patients, encounters, claims, providers, payers, healthcare organizations, and medical conditions.
 
-- 113 patients
-- 5,769 encounters
-- 13,167 claims
-- 219 providers
-- 10 payers
-- Healthcare organizations
-- Medical conditions
+Direct patient identifiers were removed during data preparation. There are no real patients in this project and no PHI. Source, license terms, and citation are in [docs/data-source.md](docs/data-source.md). Code is licensed under the [LICENSE](LICENSE) file.
 
-Direct patient identifiers were removed during data preparation. There are no real patients in this project and no PHI. Source, license terms, and citation are in [docs/data-source.md](docs/data-source.md).
+## Future Enhancements
 
-## Production scalability and future enhancements
+The current implementation runs locally on DuckDB and processes 18,936 encounter and claim records (5,769 encounters plus 13,167 claims) without requiring a cloud warehouse account.
 
-- Snowflake cloud data warehouse deployment.
-- Incremental dbt models and merge strategies.
-- Dynamic Row-Level Security (RLS).
-- Automated source freshness monitoring and alerting.
-- Incremental Power BI refresh.
-- Data contracts and schema evolution management.
-- AI-powered natural-language analytics.
-
-## Business value
-
-The project demonstrates how modern analytics engineering practices can improve data consistency, prevent reporting discrepancies, automate quality controls, and enable reliable self-service analytics. It provides a reusable architecture for healthcare reporting, financial analysis, operational monitoring, and future cloud deployment.
+- Enable AI-assisted natural-language querying of governed healthcare metrics.
