@@ -1,51 +1,50 @@
 HEALTHCARE ANALYTICS
-Executive Overview and Details
+Three-page Power BI report
 
-GET STARTED
+EXPLORE THE LIVE REPORT
 
-1. Extract this ZIP into a new folder. Keep the report and semantic model
-   folders alongside HealthcareAnalytics.pbip.
-2. Open HealthcareAnalytics.pbip in Power BI Desktop for Windows.
-3. Choose Home > Refresh. Leave the DataFolder parameter set to Embedded.
-4. To save a single .pbix file, choose File > Save As after the refresh.
+View Interactive Power BI Report:
+https://app.powerbi.com/view?r=eyJrIjoiMjVlMDljZjItM2E5ZS00YjliLWI1MDUtNTg1NDZmMGMyNmI4IiwidCI6IjU2NTQ0MmFkLTQ4NDEtNDZjOS05NGI2LTkyNDNlYzhiMzQ2ZSIsImMiOjF9
 
-SWITCH VIEWS
+No sign-in required.
 
-Executive Overview opens first. It contains the KPI cards, annual trend,
-cost breakdown and class totals. Use the chart header to drill from year
-to quarter, month and date. Hover over a point for its values. The 2026
-snapshot ends June 29.
+REPORT PAGES
 
-Details opens a full-page encounter register with one row per visit.
-Choose a column heading to sort. There are no KPI cards, charts or
-grand totals on this tab.
+1. Executive Overview — Key healthcare utilization and financial metrics.
+   KPI cards, annual trend, cost breakdown and class totals. Use the
+   Year, Encounter class and Payer type slicers to explore.
 
-The Details and Overview buttons activate the two report bookmarks.
-In Power BI Desktop edit mode, hold Ctrl while clicking a button.
-You can also use the page tabs or View > Bookmarks.
+2. Utilization & Payer Analysis — Encounter trends, payer coverage,
+   and cost distribution. Compare encounter classes and payers, and
+   review the encounter register.
 
-The Year, Encounter class and Payer type slicers are synchronized.
-The bookmarks select the page and its display without restoring saved
-filter values. A selected chart point is local to the overview. Use
-slicers for choices you want to carry across pages.
+3. Encounter Details — Individual encounter records and financial
+   breakdowns. Search by encounter ID to review one visit: what it
+   cost, what the payer covered, what the patient owed, and the
+   condition records linked to that encounter.
 
-OPEN ONE VISIT
+OPEN THE PROJECT IN POWER BI DESKTOP
 
-On Details, right-click an encounter ID and choose Drill through >
-Encounter detail. Alternatively select a single row, then activate
-Encounter detail. Back returns to the register.
-
-Encounter detail is the one hidden drillthrough page. Desktop may show
-its tab in edit mode. Open it from a record so it receives the visit ID.
-It shows the recorded visit, costs and matching conditions. A condition
-can begin on a different date from the visit. Matching uses encounter ID.
+1. Extract or clone the full repository into a new folder. Keep the
+   report and semantic model folders alongside HealthcareAnalytics.pbip
+   in the powerbi folder.
+2. In Power BI Desktop for Windows, enable the preview features:
+   File > Options and settings > Options > Preview features >
+   "Power BI Project (.pbip) save option", "Store semantic model using
+   TMDL format", and "Store reports using enhanced metadata format
+   (PBIR)". Restart Desktop after enabling them.
+3. Open powerbi/HealthcareAnalytics.pbip.
+4. Export the data first (dbt build, then
+   python3 scripts/export_for_powerbi.py), set the DataFolder
+   parameter to the full path of the powerbi/data folder, then choose
+   Home > Refresh.
+5. To save a single .pbix file, choose File > Save As after the refresh.
 
 TRY THE FILTERS
 
 Choose 2020 and Ambulatory on Executive Overview. The expected results
-are 271 encounters and $530,089.35 in total cost. Activate Details.
-The register should keep those selections. Open one encounter and use
-Back. Activate Overview, then use Clear slicers to restore the full data.
+are 271 encounters and $530,089.35 in total cost. Clear the slicers to
+restore the full data.
 
 DATA NOTES
 
@@ -57,13 +56,4 @@ Claims use service year and primary payer. Encounter class cannot filter
 the claims KPI because the supplied claims have no encounter key.
 There are 3,482 condition records linked to 2,104 visits.
 
-The report uses the embedded snapshot from the previous project.
-To refresh from a newer export, set DataFolder to a local directory
-with the eight matching CSV files, then refresh the model.
-
-CHECKS
-
-The two bookmark definitions and their button targets, native report
-schemas, synchronized slicers, field bindings, visit drillthrough,
-relationships and source data were checked in the unpacked project.
-Power BI Desktop rendering and interactive clicks were not tested here.
+2026 is a partial year in this data, through June 29, 2026.
