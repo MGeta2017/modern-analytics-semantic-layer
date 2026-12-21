@@ -1,0 +1,69 @@
+HEALTHCARE ANALYTICS
+Executive Overview and Details
+
+GET STARTED
+
+1. Extract this ZIP into a new folder. Keep the report and semantic model
+   folders alongside HealthcareAnalytics.pbip.
+2. Open HealthcareAnalytics.pbip in Power BI Desktop for Windows.
+3. Choose Home > Refresh. Leave the DataFolder parameter set to Embedded.
+4. To save a single .pbix file, choose File > Save As after the refresh.
+
+SWITCH VIEWS
+
+Executive Overview opens first. It contains the KPI cards, annual trend,
+cost breakdown and class totals. Use the chart header to drill from year
+to quarter, month and date. Hover over a point for its values. The 2026
+snapshot ends June 29.
+
+Details opens a full-page encounter register with one row per visit.
+Choose a column heading to sort. There are no KPI cards, charts or
+grand totals on this tab.
+
+The Details and Overview buttons activate the two report bookmarks.
+In Power BI Desktop edit mode, hold Ctrl while clicking a button.
+You can also use the page tabs or View > Bookmarks.
+
+The Year, Encounter class and Payer type slicers are synchronized.
+The bookmarks select the page and its display without restoring saved
+filter values. A selected chart point is local to the overview. Use
+slicers for choices you want to carry across pages.
+
+OPEN ONE VISIT
+
+On Details, right-click an encounter ID and choose Drill through >
+Encounter detail. Alternatively select a single row, then activate
+Encounter detail. Back returns to the register.
+
+Encounter detail is the one hidden drillthrough page. Desktop may show
+its tab in edit mode. Open it from a record so it receives the visit ID.
+It shows the recorded visit, costs and matching conditions. A condition
+can begin on a different date from the visit. Matching uses encounter ID.
+
+TRY THE FILTERS
+
+Choose 2020 and Ambulatory on Executive Overview. The expected results
+are 271 encounters and $530,089.35 in total cost. Activate Details.
+The register should keep those selections. Open one encounter and use
+Back. Activate Overview, then use Clear slicers to restore the full data.
+
+DATA NOTES
+
+The supplied synthetic snapshot contains 5,769 encounters and 13,167
+claims. The Total Patients measure counts 102 patients with a visit.
+The patient dimension contains 113 records in all.
+
+Claims use service year and primary payer. Encounter class cannot filter
+the claims KPI because the supplied claims have no encounter key.
+There are 3,482 condition records linked to 2,104 visits.
+
+The report uses the embedded snapshot from the previous project.
+To refresh from a newer export, set DataFolder to a local directory
+with the eight matching CSV files, then refresh the model.
+
+CHECKS
+
+The two bookmark definitions and their button targets, native report
+schemas, synchronized slicers, field bindings, visit drillthrough,
+relationships and source data were checked in the unpacked project.
+Power BI Desktop rendering and interactive clicks were not tested here.
