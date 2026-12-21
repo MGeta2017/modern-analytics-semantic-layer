@@ -3,11 +3,32 @@ snapshots:
   - name: snap_patients
     relation: ref('stg_patients')
     description: >
-      SCD Type 2 history for synthetic patients. A new row is written whenever
-      a tracked attribute changes, so reports can answer both "what is true
-      now" and "what was true at the time of an encounter".
+      SCD Type 2 history for synthetic patients, using dbt's check
+      strategy on the tracked attributes below: a new row is written
+      whenever one of them changes, whether or not the patient had a
+      new encounter. The timestamp strategy cannot be used here --
+      the only timestamp in the source (updated_at) is derived from
+      the patient's last encounter date (scripts/download_data.py),
+      so an attribute change with no new visit (for example a move
+      to a new city) would leave updated_at unchanged and be missed.
+      With the check strategy, dbt_valid_from is when the change was
+      first observed by a snapshot run. updated_at,
+      healthcare_expenses, and healthcare_coverage are deliberately
+      not tracked: they move with encounters, not with the patient
+      attributes the dimensions expose.
     config:
       unique_key: patient_id
-      strategy: timestamp
-      updated_at: updated_at
+      strategy: check
+      check_cols:
+        - birth_year
+        - death_year
+        - is_deceased
+        - marital_status
+        - race
+        - ethnicity
+        - gender
+        - city
+        - state
+        - county
+        - income
       invalidate_hard_deletes: true
