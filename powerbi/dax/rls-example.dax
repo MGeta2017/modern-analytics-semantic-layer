@@ -1,0 +1,28 @@
+// Row-level security example (documented design, not configured on the
+// published synthetic report -- there is no real PHI to protect here).
+//
+// Static role: restrict a payer-operations audience to one ownership.
+//   Role: GovernmentPayers
+//   Table: dim_payer
+//   Filter: [ownership] = "Government"
+//
+// Dynamic role: each signed-in user sees only their assigned payer(s).
+// Requires a bridge table user_payer_access(user_principal_name, payer_id)
+// loaded from the identity source, related to dim_payer.
+//   Role: PayerByUser
+//   Table: dim_payer
+//   Filter:
+//     [payer_id] IN
+//         SELECTCOLUMNS (
+//             FILTER (
+//                 user_payer_access,
+//                 user_payer_access[user_principal_name]
+//                     = USERPRINCIPALNAME ()
+//             ),
+//             "payer_id", user_payer_access[payer_id]
+//         )
+//
+// Because relationships are single-direction (dim -> fact), the filter
+// on dim_payer flows to fct_encounters and fct_claims automatically.
+// Test with "View as role" in Power BI Desktop before publishing, and
+// keep workspace-admin access separate from report-consumer access.

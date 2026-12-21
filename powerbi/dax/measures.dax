@@ -1,5 +1,10 @@
 // Healthcare Analytics - DAX measures (also defined in the TMDL semantic model).
+// 21 measures in total: 16 on fct_encounters, 5 on fct_conditions.
 // Paste into a measure table in Power BI Desktop, or keep as the reviewed source of truth.
+// Five of these (Total Encounter Cost, Total Encounters, Average Cost per Encounter,
+// Total Payer Coverage, Payer Coverage Rate) repeat the MetricFlow definitions in
+// models/marts/_semantic.yml with the same formulas, so both layers report the same
+// numbers for the same filters. The rest are report-only calculations.
 
 // Folder: Encounter volume | Format: "#,##0"
 Total Encounters =
@@ -67,3 +72,22 @@ Encounter Cost MoM % =
     VAR PriorMonth = CALCULATE([Total Encounter Cost], DATEADD(DATESMTD(dim_date[Date]), -1, MONTH))
     RETURN DIVIDE(CurrentMonth - PriorMonth, PriorMonth)
  
+// Folder: Conditions | Format: "#,##0"
+Condition Records =
+    COUNTROWS(fct_conditions)
+
+// Folder: Conditions | Format: "#,##0"
+Patients with Condition =
+    DISTINCTCOUNT(fct_conditions[patient_id])
+
+// Folder: Conditions | Format: "#,##0"
+Condition Encounters =
+    DISTINCTCOUNT(fct_conditions[encounter_id])
+
+// Folder: Conditions | Format: "yyyy-mm-dd"
+First Recorded =
+    MIN(fct_conditions[start_date])
+
+// Folder: Conditions | Format: "yyyy-mm-dd"
+Last Recorded =
+    MAX(fct_conditions[start_date])
