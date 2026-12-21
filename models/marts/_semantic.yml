@@ -39,6 +39,37 @@ semantic_models:
         description: Number of encounters.
         agg: count
         expr: encounter_id
+  - name: claims
+    description: Claim volume and outstanding balance over the claim fact.
+    model: ref('fct_claims')
+    defaults:
+      agg_time_dimension: service_date
+    entities:
+      - name: claim_id
+        type: primary
+      - name: patient
+        type: foreign
+        expr: patient_id
+      - name: provider
+        type: foreign
+        expr: provider_id
+    dimensions:
+      - name: service_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: encounter_class
+        type: categorical
+      - name: status
+        type: categorical
+    measures:
+      - name: claim_count
+        description: Number of claims.
+        agg: count
+        expr: claim_id
+      - name: outstanding_amount
+        description: Outstanding claim balance (point-in-time, not summed over time).
+        agg: sum
 metrics:
   - name: total_encounter_cost
     description: Total claim cost across encounters.
@@ -72,3 +103,88 @@ metrics:
     type_params:
       numerator: total_payer_coverage
       denominator: total_encounter_cost
+  - name: total_claims
+    description: Count of claims.
+    type: simple
+    label: Total Claims
+    type_params:
+      measure: claim_count
+  - name: total_outstanding_balance
+    description: Outstanding claim balance.
+    type: simple
+    label: Outstanding Claim Balance
+    type_params:
+      measure: outstanding_amount
+  - name: inpatient_encounter_cost
+    description: Total claim cost for inpatient encounters.
+    type: simple
+    label: Inpatient Encounter Cost
+    filter: "{{ Dimension('encounters__encounter_class') }} = 'inpatient'"
+    type_params:
+      measure: total_claim_cost
+  - name: inpatient_encounters
+    description: Count of inpatient encounters.
+    type: simple
+    label: Inpatient Encounters
+    filter: "{{ Dimension('encounters__encounter_class') }} = 'inpatient'"
+    type_params:
+      measure: encounter_count
+  - name: inpatient_cost_share
+    description: Inpatient cost as a share of total encounter cost (the 1% of visits / 13.1% of cost insight, as a governed metric).
+    type: ratio
+    label: Inpatient Cost Share
+    type_params:
+      numerator: inpatient_encounter_cost
+      denominator: total_encounter_cost
+  - name: inpatient_visit_share
+    description: Inpatient encounters as a share of all encounters.
+    type: ratio
+    label: Inpatient Visit Share
+    type_params:
+      numerator: inpatient_encounters
+      denominator: total_encounters
+  - name: claims_per_encounter
+    description: Claims divided by encounters.
+    type: ratio
+    label: Claims per Encounter
+    type_params:
+      numerator: total_claims
+      denominator: total_encounters
+  - name: cost_per_claim
+    description: Total encounter cost divided by claim count.
+    type: ratio
+    label: Cost per Claim
+    type_params:
+      numerator: total_encounter_cost
+      denominator: total_claims
+  - name: rolling_12_month_encounter_cost
+    description: Trailing 12-month total encounter cost.
+    type: cumulative
+    label: Rolling 12-Month Encounter Cost
+    type_params:
+      measure: total_claim_cost
+      window: 12 months
+  - name: encounter_cost_yoy_growth
+    description: Year-over-year growth in total encounter cost.
+    type: derived
+    label: Encounter Cost YoY Growth
+    type_params:
+      expr: (current_cost - prior_cost) / prior_cost
+      metrics:
+        - name: total_encounter_cost
+          alias: current_cost
+        - name: total_encounter_cost
+          alias: prior_cost
+          offset_window: 1 year
+  - name: encounters_mom_change
+    description: Month-over-month change in encounter count.
+    type: derived
+    label: Encounters MoM Change
+    type_params:
+      expr: current_encounters - prior_encounters
+      metrics:
+        - name: total_encounters
+          alias: current_encounters
+        - name: total_encounters
+          alias: prior_encounters
+          offset_window: 1 month
