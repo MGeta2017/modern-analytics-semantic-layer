@@ -25,7 +25,7 @@ and $12.45 million in healthcare costs across three interactive pages.
 
 [View Interactive Power BI Report](https://app.powerbi.com/view?r=eyJrIjoiMjVlMDljZjItM2E5ZS00YjliLWI1MDUtNTg1NDZmMGMyNmI4IiwidCI6IjU2NTQ0MmFkLTQ4NDEtNDZjOS05NGI2LTkyNDNlYzhiMzQ2ZSIsImMiOjF9)
 
-No sign-in required. Click the preview below to explore the report.
+No sign-in required.
 
 
 
@@ -177,7 +177,7 @@ models/marts/          dimension/fact tables and MetricFlow definitions
 seeds/                 synthetic source data
 tests/                 reconciliation and business-rule checks
 scripts/               data download and Power BI export
-powerbi/               DAX measures and dashboard screenshot
+powerbi/               DAX measures
 docs/                  architecture, data source, semantic layer notes
 ```
 
