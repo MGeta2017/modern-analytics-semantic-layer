@@ -150,3 +150,26 @@ docs/                 architecture, semantic layer, Snowflake notes, data source
 ## Interactive dashboard
 
 Open `docs/dashboard.html` locally, or publish the `docs/` folder with GitHub Pages. It is a Plotly dashboard with year, encounter class, and payer ownership filters over aggregated synthetic healthcare data.
+
+## Interactive Power BI Dashboard
+
+I built this dashboard to explore healthcare utilization, encounter costs,
+payer coverage, and patient financial responsibility using synthetic
+healthcare data.
+
+The report allows users to explore 5,769 encounters, 13,167 claims,
+and $12.45 million in healthcare costs across three interactive pages.
+
+### Report Pages
+
+- **Executive Overview** — Key healthcare utilization and financial metrics.
+- **Utilization & Payer Analysis** — Encounter trends, payer coverage, and cost distribution.
+- **Encounter Details** — Individual encounter records and financial breakdowns.
+
+### Explore the Live Dashboard
+
+[View Interactive Power BI Report](https://app.powerbi.com/view?r=eyJrIjoiMjVlMDljZjItM2E5ZS00YjliLWI1MDUtNTg1NDZmMGMyNmI4IiwidCI6IjU2NTQ0MmFkLTQ4NDEtNDZjOS05NGI2LTkyNDNlYzhiMzQ2ZSIsImMiOjF9)
+
+No sign-in required. Click the preview below to explore the report.
+
+[![Healthcare Analytics Dashboard](powerbi/preview/executive-overview.png)](https://app.powerbi.com/view?r=eyJrIjoiMjVlMDljZjItM2E5ZS00YjliLWI1MDUtNTg1NDZmMGMyNmI4IiwidCI6IjU2NTQ0MmFkLTQ4NDEtNDZjOS05NGI2LTkyNDNlYzhiMzQ2ZSIsImMiOjF9)
