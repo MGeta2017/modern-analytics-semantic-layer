@@ -6,9 +6,18 @@ models:
       - name: patient_id
         tests: [unique, not_null]
   - name: dim_patient_history
-    description: SCD Type 2 patient history.
+    description: >
+      SCD Type 2 patient history (check strategy on patient attributes;
+      effective_from is when a change was first observed). Exactly one
+      current row per patient is enforced by
+      tests/assert_one_current_patient_row.sql, which also catches a
+      patient with no current row at all.
     columns:
       - name: patient_id
+        tests: [not_null]
+      - name: effective_from
+        tests: [not_null]
+      - name: is_current
         tests: [not_null]
   - name: dim_provider
     description: Provider dimension.
@@ -63,4 +72,39 @@ models:
     description: Condition record counts and distinct patients per condition.
     columns:
       - name: condition_code
+        tests: [not_null]
+  - name: dim_condition
+    description: >
+      Condition dimension. Grain is one row per condition code (kept as
+      text); the unique test fails if a code arrives with two
+      descriptions.
+    columns:
+      - name: condition_code
+        tests: [unique, not_null]
+      - name: condition_description
+        tests: [not_null]
+  - name: fct_conditions
+    description: >
+      Condition fact. Grain is one row per condition occurrence
+      recorded during an encounter, matched to the visit by
+      encounter_id. start_date can differ from the encounter date.
+    columns:
+      - name: condition_id
+        tests: [unique, not_null]
+      - name: patient_id
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_patient'), field: patient_id}
+      - name: encounter_id
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('fct_encounters'), field: encounter_id}
+      - name: condition_code
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_condition'), field: condition_code}
+      - name: start_date
         tests: [not_null]
