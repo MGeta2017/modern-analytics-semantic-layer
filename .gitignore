@@ -8,3 +8,5 @@ __pycache__/
 .user.yml
 data/raw/
 *.zip
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
