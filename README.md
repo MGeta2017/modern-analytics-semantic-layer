@@ -16,11 +16,11 @@ No sign-in required. Click the preview below to explore the report.
 
 [![Healthcare Analytics Dashboard](powerbi/preview/executive-overview.png)](https://app.powerbi.com/view?r=eyJrIjoiMjVlMDljZjItM2E5ZS00YjliLWI1MDUtNTg1NDZmMGMyNmI4IiwidCI6IjU2NTQ0MmFkLTQ4NDEtNDZjOS05NGI2LTkyNDNlYzhiMzQ2ZSIsImMiOjF9)
 
-The report has three interactive pages:
+The report has three interactive pages.
 
-- **Executive Overview:** Key healthcare utilization and financial metrics.
-- **Utilization & Payer Analysis:** Encounter trends, payer coverage, and cost distribution.
-- **Encounter Details:** Individual encounter records and financial breakdowns.
+- **Executive Overview**: Track patients, encounters, claims, and costs. Compare quarterly visit trends and see how payers and patients share costs.
+- **Utilization & Payer Analysis**: Compare visit volume by encounter class and costs by payer, then review individual visits in the encounter register.
+- **Encounter Details**: Look up an encounter by ID or filter by visit date to review the reason for the visit, charges, payer coverage, patient share, and linked conditions.
 
 <p>
   <img src="powerbi/preview/utilization-payer-analysis.png" alt="Utilization and Payer Analysis" width="49%">
@@ -47,13 +47,15 @@ All financial results are based on synthetic healthcare data. The sample covers 
 ### How to read the filters
 
 - **Claims follow service date and primary payer.** A claim is counted in the year of its service date and under its primary payer, which is not always the same as the encounter's date and payer.
-- **Claims carry an encounter class in the dbt model where the match is unambiguous.** Claims arrive without an encounter ID, so `fct_claims` matches patient + provider + service date and assigns the class only when exactly one class matches; the rest are labelled `multiple_encounter_classes` instead of guessed. The claim grain never fans out. The published Power BI report does not use that column yet, so its encounter class filter narrows encounter numbers only.
+- **Claims carry an encounter class in the dbt model where the match is unambiguous.** Claims arrive without an encounter ID, so `fct_claims` matches patient + provider + service date and assigns the class only when exactly one class matches. Multiple classes are flagged as `multiple_encounter_classes`, and claims without a match are marked `unmatched`. The published Power BI report does not use that column yet, so its encounter class filter narrows encounter numbers only.
 
 ## Business Problem
 
-Healthcare organizations often receive data from multiple systems, resulting in inconsistent metric definitions, duplicate records, data quality issues, and inaccurate financial reporting. Differences in data granularity between patient encounters and claims can also lead to double counting and unreliable analytics.
+This project models a common healthcare problem: understanding how costs vary across encounter types, how much payers cover, and how much financial responsibility remains with patients.
 
-The challenge was to build a centralized, reliable analytics platform that standardizes healthcare data, automates data validation, maintains historical records, and provides consistent business metrics across reporting tools.
+Using synthetic healthcare data from Synthea, I built an analytics solution that transforms raw patient, encounter, claims, and condition records into tested, reusable data models and an interactive Power BI report.
+
+The goal is to provide consistent metrics, improve data quality, and make it easier to analyze utilization, costs, payer coverage, outstanding claims, and patient responsibility.
 
 ## Solution Architecture
 
@@ -100,7 +102,7 @@ Encounters, claims, and conditions are separate fact tables joined to shared pat
 ### Engineering Decisions
 
 - **Separate fact tables:** Prevent double counting across different data grains.
-- **Incremental processing:** Reduce unnecessary reprocessing and accommodate late-arriving records.
+- **[Incremental claims processing](docs/design-decisions.md)**: Each run compares the full snapshot with stored claims and writes only new or changed rows, even when the service date is years old.
 - **SCD Type 2:** Preserve historical patient attributes.
 - **MetricFlow:** Standardize reusable business metric definitions.
 - **Data contracts:** Detect unexpected changes to the model's output columns or data types.
