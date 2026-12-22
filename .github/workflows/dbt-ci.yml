@@ -104,3 +104,11 @@ jobs:
                     "58 encounters, 29 records, 15 visits")
               sys.exit(1)
           PY
+
+      # A claim that arrives after its encounter month must restate
+      # that month, not land in the arrival month.
+      - name: Late claim restates its encounter month
+        run: python tests/test_late_claim.py
+
+
+
